@@ -113,7 +113,7 @@ jobs:
           printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           python3 scripts/ci/publish.py publish --plan /tmp/pdf2md-release/plan/plan.json --artifacts-dir /tmp/pdf2md-release/images --output-dir /tmp/pdf2md-release/evidence
       - name: Inventory AMD64 runtime contents
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: docker-archive:/tmp/pdf2md-release/images/amd64/image.tar
           syft-version: v1.57.1
@@ -122,7 +122,7 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: Inventory ARM64 runtime contents
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: docker-archive:/tmp/pdf2md-release/images/arm64/image.tar
           syft-version: v1.57.1
